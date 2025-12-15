@@ -25,22 +25,15 @@ export default function Home() {
   useEffect(() => {
     try {
       const fundRef = ref(database, 'fundGoal/currentAmount');
-      console.log('Listening to Firebase path: fundGoal/currentAmount');
       
       const unsubscribe = onValue(
         fundRef,
         (snapshot) => {
-          console.log('Firebase snapshot exists:', snapshot.exists());
-          console.log('Firebase raw value:', snapshot.val());
-          console.log('Firebase value type:', typeof snapshot.val());
-          
           if (snapshot.exists()) {
             const amount = snapshot.val();
-            console.log('Firebase value received:', amount);
             setCurrentAmount(amount || BATCH_FUND);
             setIsLoading(false);
           } else {
-            console.log('No data found, using default');
             setCurrentAmount(BATCH_FUND);
             setIsLoading(false);
           }
