@@ -13,14 +13,14 @@ interface FundData {
 }
 
 export default function Home() {
-  const [currentAmount, setCurrentAmount] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
   const BATCH_FUND = 45000;
   const PHASE_1_GOAL = 100000;
   const ULTIMATE_GOAL = 120000;
   const EXTREME_ADDITIONAL = 20000;
+
+  const [currentAmount, setCurrentAmount] = useState(BATCH_FUND);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -145,32 +145,31 @@ export default function Home() {
               
               {/* Progress Bar */}
               <div className="relative h-8 bg-white/5 rounded-full overflow-hidden backdrop-blur-sm border border-white/10">
-                {/* Base Layer - 45k (Always filled) */}
-                <div
-                  className="absolute h-full bg-gradient-to-r from-emerald-500/50 to-emerald-400/50 rounded-full"
-                  style={{ width: `${(BATCH_FUND / ULTIMATE_GOAL) * 100}%` }}
-                />
-
-                {/* Additional Amount Layer (45k to Current) with Fluid Effect */}
-                {currentAmount > BATCH_FUND && (
-                  <motion.div
-                    initial={{ width: `${(BATCH_FUND / ULTIMATE_GOAL) * 100}%` }}
-                    animate={{ width: `${ultimatePercentage}%` }}
-                    transition={{ duration: 2, ease: 'easeOut' }}
-                    className="absolute h-full rounded-full overflow-hidden"
-                  >
-                    {/* Animated gradient background with pulse */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/60 via-cyan-400/60 to-purple-500/60 animate-flow animate-pulse-glow" />
-                    
-                    {/* Wave effect overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-400/70 via-cyan-300/70 to-purple-400/70 animate-wave" />
-                    
-                    {/* Enhanced shimmer highlight - more visible */}
-                    <div className="absolute inset-0 overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-slide-right w-1/2" />
-                    </div>
-                  </motion.div>
-                )}
+                {/* Combined animated layer from 0 to current amount */}
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${ultimatePercentage}%` }}
+                  transition={{ duration: 2, ease: 'easeOut' }}
+                  className="absolute h-full rounded-full overflow-hidden"
+                >
+                  {/* Dynamic gradient based on progress - green (0-45k), blue (45k-100k), purple (100k-120k) */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/70 via-blue-500/70 to-purple-500/70" 
+                       style={{
+                         backgroundSize: `${(ULTIMATE_GOAL / Math.max(currentAmount, 1)) * 100}% 100%`,
+                         backgroundPosition: 'left center'
+                       }}
+                  />
+                  
+                  {/* Single subtle shimmer effect */}
+                  <div className="absolute inset-0">
+                    <div 
+                      className="absolute inset-0 h-full w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                      style={{
+                        animation: 'slideRight 4s ease-in-out infinite'
+                      }}
+                    />
+                  </div>
+                </motion.div>
 
                 {/* Breakpoint Markers */}
                 {/* 45k - Batch Fund (Already filled) */}
