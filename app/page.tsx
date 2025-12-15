@@ -135,16 +135,33 @@ export default function Home() {
               </div>
               
               {/* Progress Bar */}
-              <div className="relative h-8 bg-white/5 rounded-full overflow-visible backdrop-blur-sm border border-white/10">
-                {/* Filled Amount (0 to Current) */}
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${ultimatePercentage}%` }}
-                  transition={{ duration: 1.5, ease: 'easeOut' }}
-                  className="h-full bg-gradient-to-r from-green-500 via-blue-500 to-purple-500 rounded-full relative overflow-hidden"
-                >
-                  <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-                </motion.div>
+              <div className="relative h-8 bg-white/5 rounded-full overflow-hidden backdrop-blur-sm border border-white/10">
+                {/* Base Layer - 45k (Always filled) */}
+                <div
+                  className="absolute h-full bg-gradient-to-r from-emerald-500/50 to-emerald-400/50 rounded-full"
+                  style={{ width: `${(BATCH_FUND / ULTIMATE_GOAL) * 100}%` }}
+                />
+
+                {/* Additional Amount Layer (45k to Current) with Fluid Effect */}
+                {currentAmount > BATCH_FUND && (
+                  <motion.div
+                    initial={{ width: `${(BATCH_FUND / ULTIMATE_GOAL) * 100}%` }}
+                    animate={{ width: `${ultimatePercentage}%` }}
+                    transition={{ duration: 2, ease: 'easeOut' }}
+                    className="absolute h-full rounded-full overflow-hidden"
+                  >
+                    {/* Animated gradient background */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/60 via-cyan-400/60 to-purple-500/60 animate-flow" />
+                    
+                    {/* Wave effect overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-400/70 via-cyan-300/70 to-purple-400/70 animate-wave" />
+                    
+                    {/* Shimmer highlight */}
+                    <div className="absolute inset-0 overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent animate-slide-right w-1/3" />
+                    </div>
+                  </motion.div>
+                )}
 
                 {/* Breakpoint Markers */}
                 {/* 45k - Batch Fund (Already filled) */}
