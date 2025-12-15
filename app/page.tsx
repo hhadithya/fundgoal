@@ -126,7 +126,7 @@ export default function Home() {
                 key={currentAmount}
                 initial={{ scale: 1.1 }}
                 animate={{ scale: 1 }}
-                className="font-mono text-4xl md:text-6xl font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent"
+                className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent"
               >
                 Rs. {formatCurrency(currentAmount)}
               </motion.div>
@@ -229,25 +229,25 @@ export default function Home() {
           >
             <div className="glass-dark rounded-2xl p-4 text-center">
               <p className="text-xs text-gray-400 mb-1">Batch Fund</p>
-              <p className="font-mono text-lg font-bold text-green-400">
+              <p className="text-lg font-bold text-green-400">
                 Rs. {formatCurrency(BATCH_FUND)}
               </p>
             </div>
             <div className="glass-dark rounded-2xl p-4 text-center">
               <p className="text-xs text-gray-400 mb-1">Phase 1 Goal</p>
-              <p className="font-mono text-lg font-bold text-blue-400">
+              <p className="text-lg font-bold text-blue-400">
                 Rs. {formatCurrency(PHASE_1_GOAL)}
               </p>
             </div>
             <div className="glass-dark rounded-2xl p-4 text-center">
               <p className="text-xs text-gray-400 mb-1">Ultimate Goal</p>
-              <p className="font-mono text-lg font-bold text-purple-400">
+              <p className="text-lg font-bold text-purple-400">
                 Rs. {formatCurrency(ULTIMATE_GOAL)}
               </p>
             </div>
             <div className="glass-dark rounded-2xl p-4 text-center">
               <p className="text-xs text-gray-400 mb-1">Remaining</p>
-              <p className="font-mono text-lg font-bold text-orange-400">
+              <p className="text-lg font-bold text-orange-400">
                 Rs. {formatCurrency(Math.max(0, ULTIMATE_GOAL - currentAmount))}
               </p>
             </div>
