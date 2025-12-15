@@ -160,15 +160,18 @@ export default function Home() {
                        }}
                   />
                   
-                  {/* Single subtle shimmer effect */}
+                  {/* Enhanced shimmer effect - more visible */}
                   <div className="absolute inset-0">
                     <div 
-                      className="absolute inset-0 h-full w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                      className="absolute inset-0 h-full w-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent"
                       style={{
-                        animation: 'slideRight 4s ease-in-out infinite'
+                        animation: 'slideRight 3.5s ease-in-out infinite'
                       }}
                     />
                   </div>
+                  
+                  {/* Additional subtle pulse overlay */}
+                  <div className="absolute inset-0 bg-white/5 animate-pulse-glow" />
                 </motion.div>
 
                 {/* Breakpoint Markers */}
