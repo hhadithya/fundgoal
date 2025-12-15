@@ -81,6 +81,15 @@ export default function Home() {
       <LoadingAnimation />
       <FloatingCircles />
 
+      {/* Logo - Fixed bottom center */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
+        <img 
+          src="/logo.png" 
+          alt="Batch Logo" 
+          className="w-16 h-16 md:w-18 md:h-18 object-contain opacity-65 hover:opacity-85 transition-opacity"
+        />
+      </div>
+
       <main className="relative z-10 w-full px-4 py-8">
         <div className="max-w-6xl w-full mx-auto">
           {/* Header */}
@@ -90,7 +99,7 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="text-center mb-8"
           >
-            <h1 className="font-heading text-4xl md:text-6xl font-bold mb-3 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent tracking-tight">
+            <h1 className="font-heading text-4xl md:text-6xl font-bold mb-3 bg-gradient-to-r from-sky-300 via-blue-200 to-indigo-300 bg-clip-text text-transparent tracking-tight">
               Disaster Relief Fund
             </h1>
             <p className="text-base md:text-lg text-gray-400">
@@ -150,15 +159,15 @@ export default function Home() {
                     transition={{ duration: 2, ease: 'easeOut' }}
                     className="absolute h-full rounded-full overflow-hidden"
                   >
-                    {/* Animated gradient background */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/60 via-cyan-400/60 to-purple-500/60 animate-flow" />
+                    {/* Animated gradient background with pulse */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/60 via-cyan-400/60 to-purple-500/60 animate-flow animate-pulse-glow" />
                     
                     {/* Wave effect overlay */}
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-400/70 via-cyan-300/70 to-purple-400/70 animate-wave" />
                     
-                    {/* Shimmer highlight */}
+                    {/* Enhanced shimmer highlight - more visible */}
                     <div className="absolute inset-0 overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent animate-slide-right w-1/3" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-slide-right w-1/2" />
                     </div>
                   </motion.div>
                 )}
@@ -191,12 +200,22 @@ export default function Home() {
               </div>
 
               {/* Labels below progress bar */}
-              <div className="flex justify-between mt-3 text-xs text-gray-500">
-                <span>Rs. 0</span>
-                <div className="flex gap-8">
-                  <span className="text-green-400">Batch Fund</span>
-                  <span className="text-blue-400">Phase 1</span>
-                  <span className="text-purple-400">Ultimate</span>
+              <div className="relative mt-3 text-xs">
+                <div className="absolute left-0 text-gray-500">Rs. 0</div>
+                <div 
+                  className="absolute -translate-x-1/2 text-green-400 font-medium"
+                  style={{ left: `${(BATCH_FUND / ULTIMATE_GOAL) * 100}%` }}
+                >
+                  Batch Fund
+                </div>
+                <div 
+                  className="absolute -translate-x-1/2 text-blue-400 font-medium"
+                  style={{ left: `${(PHASE_1_GOAL / ULTIMATE_GOAL) * 100}%` }}
+                >
+                  Phase 1
+                </div>
+                <div className="absolute right-0 text-purple-400 font-medium">
+                  Ultimate Goal
                 </div>
               </div>
             </div>
@@ -242,7 +261,7 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-center text-gray-500 text-sm mt-6"
           >
-            Real-time updates • Together we make a difference 💙
+            Semi real-time updates • Making miracles happen 🤍
           </motion.p>
         </div>
       </main>
